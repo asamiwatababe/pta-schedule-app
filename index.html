@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>PTAスケジュール管理</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>PTAスケジュール管理</h1>
+    </header>
+
+    <main>
+        <!-- 予定入力フォーム -->
+        <section class="form-section">
+            <h2>予定を登録する</h2>
+            <form id="event-form">
+                <!-- 日付 -->
+                <div class="form-row">
+                    <label for="date">日付</label>
+                    <input type="date" id="date" name="date" required />
+                </div>
+
+                <!-- 時間 -->
+                <div class="form-row time-row">
+                    <div>
+                        <label for="startTime">開始時間</label>
+                        <input type="time" id="startTime" name="startTime" />
+                    </div>
+                    <div>
+                        <label for="endTime">終了時間</label>
+                        <input type="time" id="endTime" name="endTime" />
+                    </div>
+                </div>
+
+                <!-- タイトル -->
+                <div class="form-row">
+                    <label for="title">タイトル</label>
+                    <input type="text" id="title" name="title" placeholder="例：第三回評議員会" required />
+                </div>
+
+                <!-- カテゴリ -->
+                <div class="form-row">
+                    <label for="category">カテゴリ</label>
+                    <select id="category" name="category">
+                        <option value="本部">本部</option>
+                        <option value="学年">学年</option>
+                        <option value="広報">広報</option>
+                        <option value="安全">安全</option>
+                        <option value="行事">行事</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+
+                <!-- 対象 -->
+                <div class="form-row">
+                    <label for="target">対象</label>
+                    <input type="text" id="target" name="target" placeholder="例：全保護者／6年生／役員のみ" />
+                </div>
+
+                <!-- 場所 -->
+                <div class="form-row">
+                    <label for="place">場所</label>
+                    <input type="text" id="place" name="place" placeholder="例：家庭科室・体育館" />
+                </div>
+
+                <!-- 持ち物 -->
+                <div class="form-row">
+                    <label for="items">持ち物</label>
+                    <input type="text" id="items" name="items" placeholder="例：上履き・筆記用具" />
+                </div>
+
+                <!-- メモ -->
+                <div class="form-row">
+                    <label for="memo">メモ</label>
+                    <textarea id="memo" name="memo" rows="3" placeholder="注意事項や共有したいことなど"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">予定を追加する</button>
+            </form>
+        </section>
+
+        <!-- 予定一覧表示 -->
+        <section class="list-section">
+            <h2>登録済みの予定</h2>
+            <div class="filter-area">
+                <div class="filter-row">
+                    <label for="filter-category">カテゴリ</label>
+                    <select id="filter-category">
+                        <option value="">すべて</option>
+                        <option value="本部">本部</option>
+                        <option value="学年">学年</option>
+                        <option value="広報">広報</option>
+                        <option value="安全">安全</option>
+                        <option value="行事">行事</option>
+                        <option value="その他">その他</option>
+                    </select>
+                </div>
+            
+                <div class="filter-row">
+                    <label for="filter-month">月で絞り込み</label>
+                    <input type="month" id="filter-month" />
+                </div>
+            
+                <button id="filter-reset" class="btn-secondary">
+                    絞り込みをリセット
+                </button>
+            </div>
+            <div id="event-list">
+                <!-- JavaScript でここに予定カードを表示する -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
